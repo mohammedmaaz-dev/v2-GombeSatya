@@ -235,6 +235,32 @@ const seedInitialDemoData = () => {
   registerPersona('demo-artisan-03', 'mahesh.artisan@gombesatya.local', 'Mahesh Kumar', 'artisan', 'Channapatna');
   registerPersona('demo-customer-01', 'buyer.demo@gombesatya.local', 'Ananya (Demo Buyer)', 'customer', 'Bengaluru');
 
+  // Optional persistent Admin account configured strictly via server-side env vars.
+  // When ADMIN_EMAIL + ADMIN_PASSWORD (8+ chars) are set (e.g. in Render Environment),
+  // the admin account is restored on every restart and one-time Setup Admin stays locked.
+  const envAdminEmail = (process.env.ADMIN_EMAIL ?? '').trim().toLowerCase();
+  const envAdminPassword = process.env.ADMIN_PASSWORD ?? '';
+  const envAdminName = (process.env.ADMIN_NAME ?? '').trim().slice(0, 80) || 'GombeSatya Cooperative Admin';
+  if (envAdminEmail && envAdminEmail.includes('@') && envAdminPassword.length >= 8) {
+    const existingAdmin = accountsByEmail.get(envAdminEmail);
+    const uid = existingAdmin?.uid ?? 'demo-admin-env';
+    const { salt, hash } = hashPassword(envAdminPassword);
+    const adminAcc: DemoAccount = {
+      uid,
+      email: envAdminEmail,
+      displayName: envAdminName,
+      role: 'admin',
+      language: existingAdmin?.language ?? 'en',
+      city: existingAdmin?.city ?? 'Channapatna',
+      salt,
+      passwordHash: hash,
+      createdAt: existingAdmin?.createdAt ?? new Date().toISOString(),
+    };
+    accountsByEmail.set(envAdminEmail, adminAcc);
+    accountsById.set(uid, adminAcc);
+    adminClaimed = true;
+  }
+
   // Helper for idempotent seeding without overwriting user-edited records
   const ensureById = (list: Array<Record<string, unknown>>, key: string, item: Record<string, unknown>) => {
     if (!list.some((existing) => existing[key] === item[key])) {
@@ -791,10 +817,13 @@ app.post('/api/auth/demo-session', (req, res) => {
   res.json({ token, user: toPublicUser(acc) });
 });
 
-// First-run one-time local demo admin claim (locks automatically once claimed)
+// First-run one-time local demo admin claim (locks automatically once claimed or when env admin is configured)
 app.post('/api/auth/admin-claim', (req, res) => {
-  if (adminClaimed) {
-    res.status(403).json({ error: 'Demo admin account has already been claimed. Please sign in normally.' });
+  const envAdminConfigured =
+    Boolean((process.env.ADMIN_EMAIL ?? '').trim().includes('@')) &&
+    (process.env.ADMIN_PASSWORD ?? '').length >= 8;
+  if (adminClaimed || envAdminConfigured) {
+    res.status(403).json({ error: 'Demo admin account is already configured. Please sign in normally.' });
     return;
   }
   const { email, password, displayName } = (req.body ?? {}) as {
