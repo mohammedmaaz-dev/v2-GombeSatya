@@ -3,10 +3,12 @@ import {
   AlertCircle,
   AlertTriangle,
   ArrowRight,
+  Check,
   Download,
   Loader2,
   RotateCcw,
   Save,
+  SlidersHorizontal,
   Sparkles,
   Trash2,
   TrendingUp,
@@ -19,6 +21,8 @@ import { calculateFairPricing, type PricingInputs } from '../lib/pricing';
 import { formatINR } from '../lib/format';
 import { localizeCategory, STATUS_LABELS, useT } from '../lib/i18n';
 import { speakText, stopSpeaking } from '../lib/accessibility';
+import { IMAGES } from '../data/seedCatalog';
+import { SafeImage } from './SafeImage';
 
 interface PricingLabViewProps {
   lang: Language;
@@ -58,13 +62,20 @@ const DEFAULT_INPUTS: PricingInputs = {
   sellingPriceOverride: undefined,
 };
 
-const CATEGORY_PRESETS: Array<{ category: string; inputs: PricingInputs }> = [
+const CATEGORY_PRESETS: Array<{
+  category: string;
+  imageUrl?: string;
+  isCustom?: boolean;
+  inputs?: PricingInputs;
+}> = [
   {
     category: 'Nesting Dolls',
+    imageUrl: IMAGES.nestingDolls,
     inputs: DEFAULT_INPUTS,
   },
   {
     category: 'Spinning Tops & Miniatures',
+    imageUrl: IMAGES.spinningTops,
     inputs: {
       woodCost: 750,
       lacquerCost: 520,
@@ -81,6 +92,7 @@ const CATEGORY_PRESETS: Array<{ category: string; inputs: PricingInputs }> = [
   },
   {
     category: 'Ride-On & Rockers',
+    imageUrl: IMAGES.rockingHorse,
     inputs: {
       woodCost: 4600,
       lacquerCost: 1400,
@@ -97,6 +109,7 @@ const CATEGORY_PRESETS: Array<{ category: string; inputs: PricingInputs }> = [
   },
   {
     category: 'Pull-Along Toys',
+    imageUrl: IMAGES.woodenTrain,
     inputs: {
       woodCost: 1850,
       lacquerCost: 720,
@@ -113,6 +126,7 @@ const CATEGORY_PRESETS: Array<{ category: string; inputs: PricingInputs }> = [
   },
   {
     category: 'Learning Toys',
+    imageUrl: IMAGES.abacusLearning,
     inputs: {
       woodCost: 1600,
       lacquerCost: 680,
@@ -126,6 +140,44 @@ const CATEGORY_PRESETS: Array<{ category: string; inputs: PricingInputs }> = [
       quantity: 10,
       desiredMarkupPct: 65,
     },
+  },
+  {
+    category: 'Baby & Sensory',
+    imageUrl: IMAGES.maracaRattle,
+    inputs: {
+      woodCost: 950,
+      lacquerCost: 580,
+      labourHours: 10,
+      labourRate: 175,
+      finishingCost: 240,
+      packagingCost: 300,
+      transportCost: 180,
+      overheadCost: 250,
+      wastagePct: 6,
+      quantity: 16,
+      desiredMarkupPct: 70,
+    },
+  },
+  {
+    category: 'Home Decor',
+    imageUrl: IMAGES.elephantPair,
+    inputs: {
+      woodCost: 2400,
+      lacquerCost: 850,
+      labourHours: 16,
+      labourRate: 190,
+      finishingCost: 420,
+      packagingCost: 520,
+      transportCost: 340,
+      overheadCost: 480,
+      wastagePct: 8,
+      quantity: 8,
+      desiredMarkupPct: 68,
+    },
+  },
+  {
+    category: 'Others',
+    isCustom: true,
   },
 ];
 
@@ -422,30 +474,76 @@ export function PricingLabView({
         </div>
       </div>
 
-      {/* Toy Type Quick Presets (clean horizontal row) */}
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="text-xs text-[#62574C] mr-1">
-          {kn ? 'ಗೊಂಬೆಯ ಪ್ರಕಾರ:' : 'Toy type:'}
-        </span>
-        {CATEGORY_PRESETS.map((p) => (
-          <button
-            key={p.category}
-            type="button"
-            onClick={() => {
-              setCompareCategory(p.category);
-              onChangeInputs(p.inputs);
-              setAiResult(null);
-            }}
-            className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
-              compareCategory === p.category
-                ? 'bg-[#134739] border-[#134739] text-[#FFFDF9]'
-                : 'bg-[#FFFDF9] border-[#E3DACB] text-[#62574C] hover:text-[#1E1A16]'
-            }`}
-          >
-            {localizeCategory(lang, p.category)}
-          </button>
-        ))}
-      </div>
+      {/* Toy Type Visual Photo Cards (horizontal swipe on phone, neat row on desktop) */}
+      <section className="space-y-3" aria-label={kn ? 'ಗೊಂಬೆಯ ಪ್ರಕಾರ ಆಯ್ಕೆಮಾಡಿ' : 'Choose your toy type'}>
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <p className="text-xs font-semibold text-[#1E1A16]">
+            {kn ? 'ಗೊಂಬೆಯ ಪ್ರಕಾರ ಆಯ್ಕೆಮಾಡಿ' : 'Choose your toy type'}
+          </p>
+          <p className="text-[11px] text-[#62574C]">
+            {kn
+              ? 'ಮಾದರಿ ವೆಚ್ಚ ತುಂಬಲು ಚಿತ್ರವನ್ನು ಒತ್ತಿ'
+              : 'Tap a picture to fill sample costs, or choose Others to enter your own'}
+          </p>
+        </div>
+        <div className="flex overflow-x-auto gap-2.5 pb-1.5 sm:pb-0 sm:grid sm:grid-cols-4 lg:grid-cols-8">
+          {CATEGORY_PRESETS.map((p) => {
+            const active = compareCategory === p.category;
+            return (
+              <button
+                key={p.category}
+                type="button"
+                aria-pressed={active}
+                onClick={() => {
+                  setCompareCategory(p.category);
+                  if (p.inputs) {
+                    onChangeInputs(p.inputs);
+                  }
+                  setAiResult(null);
+                }}
+                className={`group relative flex flex-col items-stretch text-left rounded-xl overflow-hidden border transition-all cursor-pointer shrink-0 w-[108px] sm:w-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#134739] ${
+                  active
+                    ? 'border-[#134739] ring-2 ring-[#134739]/25 bg-[#134739] text-[#FFFDF9] shadow-sm'
+                    : 'border-[#E3DACB] bg-[#FFFDF9] text-[#1E1A16] hover:border-[#134739]/45 hover:bg-[#FAF4E8]'
+                }`}
+              >
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F1ECE3]">
+                  {p.imageUrl ? (
+                    <SafeImage
+                      src={p.imageUrl}
+                      alt={localizeCategory(lang, p.category)}
+                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                  ) : (
+                    <div
+                      className={`w-full h-full flex items-center justify-center ${
+                        active ? 'bg-[#0E3A2E] text-[#F2D194]' : 'bg-[#F3ECE0] text-[#62574C]'
+                      }`}
+                    >
+                      <SlidersHorizontal className="w-6 h-6" />
+                    </div>
+                  )}
+                  {active && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-[#134739] border border-[#FFFDF9]/80 text-[#FFFDF9] inline-flex items-center justify-center shadow-xs"
+                    >
+                      <Check className="w-3 h-3 stroke-[3]" />
+                    </span>
+                  )}
+                </div>
+                <span className="px-2 py-2 text-[11px] font-semibold leading-tight line-clamp-2 min-h-[38px] flex items-center">
+                  {p.isCustom
+                    ? kn
+                      ? 'ಇತರೆ / ಕಸ್ಟಮ್'
+                      : 'Other / Custom'
+                    : localizeCategory(lang, p.category)}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </section>
 
       {/* ============ SIMPLE MODE (Default — Artisan-First) ============ */}
       {mode === 'simple' && (
