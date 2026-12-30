@@ -88,6 +88,7 @@ import { ScrollProgressBar } from './components/ScrollEffects';
 import { ArtisanTutorialPlayer } from './components/ArtisanTutorialPlayer';
 import { IntroSplash } from './components/IntroSplash';
 import { AuthTransitionOverlay } from './components/AuthTransitionOverlay';
+import { playFlagChime, playVerifyChime } from './lib/sounds';
 
 const makeId = (prefix: string) =>
   `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
@@ -442,6 +443,26 @@ export default function App() {
     });
     return [...liveProducts, ...adjustedDemo];
   }, [liveProducts, stockDeltas]);
+  // Admin sees ALL server products (including Hidden/unpublished ones) + reference catalog, deduplicated
+  const adminProducts = useMemo(() => {
+    const byId = new Map<string, Product>();
+    for (const p of myProducts) byId.set(p.id, p);
+    for (const p of liveProducts) if (!byId.has(p.id)) byId.set(p.id, p);
+    for (const p of DEMO_PRODUCTS) {
+      if (!byId.has(p.id)) {
+        const sold = stockDeltas[p.id] ?? 0;
+        byId.set(p.id, sold > 0 ? { ...p, stock: Math.max(0, p.stock - sold) } : p);
+      }
+    }
+    return Array.from(byId.values());
+  }, [myProducts, liveProducts, stockDeltas]);
+  const liveProductIds = useMemo(() => {
+    const ids = new Set<string>();
+    for (const p of myProducts) ids.add(p.id);
+    for (const p of liveProducts) ids.add(p.id);
+    return ids;
+  }, [myProducts, liveProducts]);
+  const liveObservationIds = useMemo(() => new Set(liveObservations.map((o) => o.id)), [liveObservations]);
   const observations = useMemo(() => [...liveObservations, ...DEMO_MARKET_OBSERVATIONS], [liveObservations]);
   const passports = useMemo(() => [...livePassports, ...DEMO_PASSPORTS], [livePassports]);
   const myArtisan = useMemo(
@@ -1003,13 +1024,21 @@ export default function App() {
         method: 'PATCH',
         body: JSON.stringify({ isPublished: updated.isPublished }),
       });
-      if (!res.ok) return;
-      setMyProducts((prev) => prev.map((p) => (p.id === product.id ? updated : p)));
+      if (!res.ok) {
+        showToast(lang === 'kn' ? 'ಈ ಮಾದರಿ ಉತ್ಪನ್ನವನ್ನು ಬದಲಾಯಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.' : 'This reference listing cannot be changed.');
+        return;
+      }
+      setMyProducts((prev) =>
+        prev.some((p) => p.id === product.id)
+          ? prev.map((p) => (p.id === product.id ? updated : p))
+          : [updated, ...prev],
+      );
       setLiveProducts((prev) =>
         updated.isPublished
           ? [updated, ...prev.filter((p) => p.id !== product.id)]
           : prev.filter((p) => p.id !== product.id),
       );
+      showToast(updated.isPublished ? (lang === 'kn' ? 'ಗೊಂಬೆ ಈಗ ಮಾರುಕಟ್ಟೆಯಲ್ಲಿ ಕಾಣುತ್ತದೆ.' : 'Toy is now Live in Marketplace.') : lang === 'kn' ? 'ಗೊಂಬೆಯನ್ನು ಮಾರುಕಟ್ಟೆಯಿಂದ ಮರೆಮಾಡಲಾಗಿದೆ.' : 'Toy hidden from Marketplace (still visible here).');
       return;
     }
     try {
@@ -1468,12 +1497,20 @@ export default function App() {
         method: 'PATCH',
         body: JSON.stringify({ status, artisanId }),
       });
-      const body = (await res.json()) as { auditLog?: AuditLog };
+      const body = (await res.json()) as { auditLog?: AuditLog; error?: string };
+      if (!res.ok) {
+        showToast(body.error || 'Unable to update certification.');
+        playFlagChime();
+        return;
+      }
       setCertifications((prev) => prev.map((c) => (c.id === certId ? { ...c, status, claimTier } : c)));
       setLiveArtisans((prev) =>
         prev.map((a) => (a.id === artisanId ? { ...a, verificationStatus: status } : a)),
       );
       setLiveProducts((prev) =>
+        prev.map((p) => (p.artisanId === artisanId ? { ...p, verificationStatus: status } : p)),
+      );
+      setMyProducts((prev) =>
         prev.map((p) => (p.artisanId === artisanId ? { ...p, verificationStatus: status } : p)),
       );
       setLivePassports((prev) =>
@@ -1482,6 +1519,8 @@ export default function App() {
         ),
       );
       if (body.auditLog) setAuditLogs((prev) => [body.auditLog!, ...prev]);
+      if (status === 'verified') playVerifyChime();
+      else if (status === 'rejected') playFlagChime();
       showToast(`Certification marked ${status}.`);
       return;
     }
@@ -2155,11 +2194,14 @@ export default function App() {
         {(view === 'home' || (view === 'welcome' && !user)) && (
           <HomeView
             lang={lang}
+            isBuyer={user?.role === 'customer'}
             products={products}
             artisans={artisans}
             articles={KNOWLEDGE_ARTICLES}
             getCartQty={getCartQty}
-            onNavigate={(next) => setView(next)}
+            onNavigate={(next) =>
+              setView(user?.role === 'customer' && next === 'pricing' ? 'marketplace' : next)
+            }
             onOpenPortal={handleOpenPortal}
             onSelectProduct={(p) => {
               setSelectedProductId(p.id);
@@ -2292,7 +2334,7 @@ export default function App() {
           />
         )}
 
-        {view === 'pricing' && (
+        {view === 'pricing' && user?.role !== 'customer' && (
           <PricingLabView
             lang={lang}
             user={user}
@@ -2345,10 +2387,12 @@ export default function App() {
             lang={lang}
             user={user}
             artisans={artisans}
-            products={products}
+            products={adminProducts}
+            liveProductIds={liveProductIds}
             passports={passports}
             certifications={certifications}
             observations={observations}
+            liveObservationIds={liveObservationIds}
             orders={orders}
             inquiries={inquiries}
             auditLogs={auditLogs}

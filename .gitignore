@@ -13,5 +13,6 @@ firebase-debug.log*
 .idea/
 tmp/
 .aistudio/
+public/assets/aistudio/
 GombeSatya_Project_Report.md
 security_spec.md

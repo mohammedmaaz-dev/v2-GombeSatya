@@ -39,9 +39,11 @@ interface AdminConsoleViewProps {
   user: UserProfile | null;
   artisans: ArtisanProfile[];
   products: Product[];
+  liveProductIds?: Set<string>;
   passports: CraftPassport[];
   certifications: CertificationRecord[];
   observations: MarketObservation[];
+  liveObservationIds?: Set<string>;
   orders: Order[];
   inquiries: ContactInquiry[];
   auditLogs: AuditLog[];
@@ -75,9 +77,11 @@ export function AdminConsoleView({
   user,
   artisans,
   products,
+  liveProductIds,
   passports,
   certifications,
   observations,
+  liveObservationIds,
   orders,
   inquiries,
   auditLogs,
@@ -100,6 +104,7 @@ export function AdminConsoleView({
   const [seedMsg, setSeedMsg] = useState<string | null>(null);
   const [editingPriceId, setEditingPriceId] = useState<string | null>(null);
   const [priceDraft, setPriceDraft] = useState('');
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
 
   // Quick Admin Add Toy state
   const [showAddToy, setShowAddToy] = useState(false);
@@ -559,7 +564,9 @@ export function AdminConsoleView({
                 </thead>
                 <tbody className="divide-y divide-[#F0E6D2]">
                   {filteredProducts.map((p) => {
-                    const isEditable = !p.isDemoData || user?.authMode === 'demo';
+                    const isEditable = liveProductIds
+                      ? liveProductIds.has(p.id)
+                      : !p.isDemoData || user?.authMode === 'demo';
                     return (
                       <tr key={p.id} className="hover:bg-[#FAF4E8]/70">
                         <td className="py-3 px-4">
@@ -647,14 +654,39 @@ export function AdminConsoleView({
                               >
                                 {p.isPublished ? (kn ? 'ಪ್ರಕಟಿತ' : 'Live') : kn ? 'ಮರೆಮಾಡಲಾಗಿದೆ' : 'Hidden'}
                               </button>
-                              <button
-                                type="button"
-                                onClick={() => void onDeleteProduct(p)}
-                                aria-label="Delete listing"
-                                className="p-1.5 rounded-lg text-[#B33B22] hover:bg-[#B33B22]/10 cursor-pointer"
-                              >
-                                <Trash2 className="w-3.5 h-3.5" />
-                              </button>
+                              {confirmDeleteId === p.id ? (
+                                <div className="inline-flex items-center gap-1 bg-[#B33B22]/10 px-2 py-0.5 rounded-lg">
+                                  <span className="text-[10px] font-semibold text-[#B33B22]">
+                                    {kn ? 'ಅಳಿಸಬೇಕೆ?' : 'Delete?'}
+                                  </span>
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      setConfirmDeleteId(null);
+                                      void onDeleteProduct(p);
+                                    }}
+                                    className="px-1.5 py-0.5 rounded bg-[#B33B22] text-white text-[10px] font-semibold cursor-pointer"
+                                  >
+                                    {kn ? 'ಹೌದು' : 'Yes'}
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => setConfirmDeleteId(null)}
+                                    className="px-1.5 py-0.5 rounded bg-white border border-[#E2D4BA] text-[#5D5044] text-[10px] font-semibold cursor-pointer"
+                                  >
+                                    {kn ? 'ಬೇಡ' : 'No'}
+                                  </button>
+                                </div>
+                              ) : (
+                                <button
+                                  type="button"
+                                  onClick={() => setConfirmDeleteId(p.id)}
+                                  aria-label="Delete listing"
+                                  className="p-1.5 rounded-lg text-[#B33B22] hover:bg-[#B33B22]/10 cursor-pointer"
+                                >
+                                  <Trash2 className="w-3.5 h-3.5" />
+                                </button>
+                              )}
                             </div>
                           ) : (
                             <span className="text-[11px] text-[#5D5044]">
@@ -698,7 +730,15 @@ export function AdminConsoleView({
                       {STATUS_LABELS[obs.provenance]?.[lang] ?? obs.provenance}
                     </td>
                     <td className="py-3 px-4 text-right">
-                      {obs.provenance !== 'verified' ? (
+                      {obs.provenance === 'verified' ? (
+                        <span className="text-xs text-[#134739] font-semibold">
+                          {STATUS_LABELS.verified?.[lang] ?? 'Verified'}
+                        </span>
+                      ) : liveObservationIds && !liveObservationIds.has(obs.id) ? (
+                        <span className="text-[11px] text-[#5D5044]">
+                          {kn ? 'ಮಾದರಿ ದರ' : 'Starter Ref'}
+                        </span>
+                      ) : (
                         <button
                           type="button"
                           onClick={() => onVerifyObservation(obs.id)}
@@ -706,10 +746,6 @@ export function AdminConsoleView({
                         >
                           {kn ? 'ದೃಢೀಕರಿಸಿ' : 'Verify'}
                         </button>
-                      ) : (
-                        <span className="text-xs text-[#134739] font-semibold">
-                          {STATUS_LABELS.verified?.[lang] ?? 'Verified'}
-                        </span>
                       )}
                     </td>
                   </tr>

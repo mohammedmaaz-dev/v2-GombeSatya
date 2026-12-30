@@ -20,6 +20,7 @@ import { ChannapatnaPin, Reveal } from './ScrollEffects';
 
 interface HomeViewProps {
   lang: Language;
+  isBuyer?: boolean;
   products: Product[];
   artisans: ArtisanProfile[];
   articles: KnowledgeArticle[];
@@ -194,6 +195,7 @@ export function HomeView({
   onSelectArtisan,
   onAddToBag,
   onUpdateCartQty,
+  isBuyer = false,
 }: HomeViewProps) {
   const t = useT(lang);
   const kn = lang === 'kn';
@@ -289,15 +291,19 @@ export function HomeView({
               </div>
 
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-xs text-[#5D5044]">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('pricing')}
-                  className="inline-flex items-center gap-1.5 font-semibold text-[#134739] hover:underline cursor-pointer"
-                >
-                  <Calculator className="w-3.5 h-3.5" />
-                  {kn ? 'ಬೆಲೆ ಲೆಕ್ಕ ಹಾಕಿ' : 'Simple Price Calculator'}
-                </button>
-                <span aria-hidden="true">·</span>
+                {!isBuyer && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('pricing')}
+                      className="inline-flex items-center gap-1.5 font-semibold text-[#134739] hover:underline cursor-pointer"
+                    >
+                      <Calculator className="w-3.5 h-3.5" />
+                      {kn ? 'ಬೆಲೆ ಲೆಕ್ಕ ಹಾಕಿ' : 'Simple Price Calculator'}
+                    </button>
+                    <span aria-hidden="true">·</span>
+                  </>
+                )}
                 <span>{kn ? 'ಕನ್ನಡ & ಇಂಗ್ಲಿಷ್' : 'EN & ಕನ್ನಡ'}</span>
                 <span aria-hidden="true">·</span>
                 <span>{kn ? 'ಉಚಿತ ಬಳಕೆ' : 'Free for artisans'}</span>
@@ -348,7 +354,7 @@ export function HomeView({
                 {/* Gently floating Fair Price comparison card */}
                 <button
                   type="button"
-                  onClick={() => onNavigate('pricing')}
+                  onClick={() => onNavigate(isBuyer ? 'marketplace' : 'pricing')}
                   className="text-left w-full mt-4 sm:mt-0 sm:w-auto sm:absolute sm:-bottom-5 sm:left-6 sm:min-w-[270px] bg-[#FFFDF8] border border-[#E2D4BA] rounded-2xl p-4 shadow-xl shadow-[#1E1711]/12 sm:animate-float-slow hover:border-[#134739]/50 transition-colors cursor-pointer z-20"
                 >
                   <p className="text-[11px] font-semibold text-[#5D5044]">
@@ -366,7 +372,9 @@ export function HomeView({
                     <span className="font-semibold text-[#134739] tabular-nums">
                       +{formatINR(activeSlide.gain)} {kn ? 'ಹೆಚ್ಚು ಉಳಿತಾಯ' : 'kept direct'}
                     </span>
-                    <span className="text-[#5D5044]">{kn ? 'ಲೆಕ್ಕ ನೋಡಿ →' : 'Try it →'}</span>
+                    <span className="text-[#5D5044]">
+                      {isBuyer ? (kn ? 'ನೋಡಿ →' : 'Shop →') : kn ? 'ಲೆಕ್ಕ ನೋಡಿ →' : 'Try it →'}
+                    </span>
                   </div>
                 </button>
               </div>
@@ -395,10 +403,16 @@ export function HomeView({
             </div>
             <button
               type="button"
-              onClick={() => onNavigate('pricing')}
+              onClick={() => onNavigate(isBuyer ? 'marketplace' : 'pricing')}
               className="lacquer-sheen self-start inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#E6B85C] hover:bg-[#D5A548] text-[#1E1711] text-xs font-bold transition-colors cursor-pointer"
             >
-              {kn ? 'ನಿಮ್ಮ ಗೊಂಬೆಯ ಬೆಲೆ ಲೆಕ್ಕ ಹಾಕಿ' : 'Calculate Your Own Toy'}
+              {isBuyer
+                ? kn
+                  ? 'ನ್ಯಾಯಯುತ ಬೆಲೆಯ ಗೊಂಬೆಗಳನ್ನು ನೋಡಿ'
+                  : 'Browse Fair-Priced Toys'
+                : kn
+                  ? 'ನಿಮ್ಮ ಗೊಂಬೆಯ ಬೆಲೆ ಲೆಕ್ಕ ಹಾಕಿ'
+                  : 'Calculate Your Own Toy'}
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>

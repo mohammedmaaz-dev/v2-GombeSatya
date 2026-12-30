@@ -20,6 +20,7 @@ import type {
   VerificationStatus,
 } from '../types/domain';
 import { localizeText, STATUS_LABELS } from '../lib/i18n';
+import { playFlagChime, playVerifyChime } from '../lib/sounds';
 
 interface AdminQrScannerProps {
   lang: Language;
@@ -86,6 +87,23 @@ export function AdminQrScanner({
 
   const handleDecoded = (rawText: string) => {
     const code = extractPassportOrCode(rawText);
+    const upper = code.trim().toUpperCase();
+    const matchedPass = passports.find(
+      (p) => p.passportId.toUpperCase() === upper || p.productId.toUpperCase() === upper,
+    );
+    const matchedC = certifications.find(
+      (c) => c.id.toUpperCase() === upper || (c.referenceCode ?? '').toUpperCase() === upper,
+    );
+    if (upper) {
+      if (!matchedPass && !matchedC) {
+        playFlagChime();
+      } else if (
+        matchedPass?.verificationTier === 'platform_verified' ||
+        matchedC?.status === 'verified'
+      ) {
+        playVerifyChime();
+      }
+    }
     setLastRaw(rawText);
     setMatchedCode(code);
     setManualCode(code);
@@ -343,6 +361,13 @@ export function AdminQrScanner({
                 {p.passportId}
               </button>
             ))}
+            <button
+              type="button"
+              onClick={() => handleDecoded('GS-FAKE-9999')}
+              className="px-2.5 py-1 rounded-lg bg-[#B33B22]/20 hover:bg-[#B33B22]/35 border border-[#B33B22]/60 text-[11px] font-mono text-[#FFD5CC] cursor-pointer"
+            >
+              {kn ? 'ನಕಲಿ QR ಪರೀಕ್ಷೆ' : 'Test Fake QR'}
+            </button>
           </div>
         )}
       </div>
