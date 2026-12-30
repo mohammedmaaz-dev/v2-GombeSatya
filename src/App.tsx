@@ -1802,7 +1802,7 @@ export default function App() {
   const cartCount = cart.reduce((s, i) => s + i.quantity, 0);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF4E8] text-[#1E1711]">
+    <div className="min-h-screen flex flex-col bg-[#FAF4E8] text-[#1E1711] overflow-x-clip">
       {view === 'home' && <ScrollProgressBar />}
       <a href="#main-content" className="skip-link">
         {t('skipToContent')}
@@ -1810,15 +1810,15 @@ export default function App() {
 
       {/* Strict 3-Zone Top Navigation Bar */}
       <header className="sticky top-0 z-40 bg-[#FFFDF8]/95 backdrop-blur-md border-b border-[#E2D4BA] no-print">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4 lg:gap-8">
-          <div className="flex items-center gap-2.5 shrink-0 min-w-0">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4 lg:gap-8">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0 shrink">
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-primary-nav"
               aria-label={mobileMenuOpen ? (lang === 'kn' ? 'ಮೆನು ಮುಚ್ಚಿ' : 'Close menu') : (lang === 'kn' ? 'ಮೆನು ತೆರೆಯಿರಿ' : 'Open menu')}
-              className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#E2D4BA] bg-[#FFFDF8] text-[#1E1711] hover:bg-[#F0E6D2] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B33B22] shrink-0"
+              className="md:hidden inline-flex items-center justify-center w-8 h-8 rounded-full border border-[#E2D4BA] bg-[#FFFDF8] text-[#1E1711] hover:bg-[#F0E6D2] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B33B22] shrink-0"
             >
               {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
@@ -1828,10 +1828,10 @@ export default function App() {
                 setMobileMenuOpen(false);
                 setView('home');
               }}
-              className="inline-flex items-center gap-2.5 text-left whitespace-nowrap shrink-0 cursor-pointer rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B33B22] group"
+              className="inline-flex items-center gap-1.5 sm:gap-2.5 text-left min-w-0 cursor-pointer rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B33B22] group"
             >
-              <GombeBrandMark className="w-8 h-8 sm:w-9 sm:h-9" />
-              <span className="font-display text-lg font-bold tracking-tight text-[#1E1711] whitespace-nowrap">
+              <GombeBrandMark className="w-7 h-7 sm:w-9 sm:h-9 shrink-0" />
+              <span className="font-display text-[15px] sm:text-lg font-bold tracking-tight text-[#1E1711] whitespace-nowrap truncate max-w-[116px] sm:max-w-none">
                 {t('brand')}
               </span>
             </button>
@@ -1913,9 +1913,10 @@ export default function App() {
               type="button"
               onClick={handleToggleLang}
               aria-label={lang === 'en' ? 'Switch language to Kannada' : 'ಭಾಷೆಯನ್ನು ಇಂಗ್ಲಿಷ್‌ಗೆ ಬದಲಿಸಿ'}
-              className="text-[11px] sm:text-xs font-semibold text-[#1E1711] bg-[#F0E6D2]/80 hover:bg-[#F0E6D2] border border-[#E2D4BA] whitespace-nowrap shrink-0 cursor-pointer px-2.5 py-1.5 rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B33B22]"
+              className="text-[11px] sm:text-xs font-semibold text-[#1E1711] bg-[#F0E6D2]/80 hover:bg-[#F0E6D2] border border-[#E2D4BA] whitespace-nowrap shrink-0 cursor-pointer px-2 sm:px-2.5 py-1.5 rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B33B22]"
             >
-              {t('langSwitch')}
+              <span className="sm:hidden">{lang === 'en' ? 'ಕ' : 'EN'}</span>
+              <span className="hidden sm:inline">{t('langSwitch')}</span>
             </button>
             <button
               type="button"
@@ -1931,11 +1932,11 @@ export default function App() {
               onClick={() => setCartOpen(true)}
               aria-label={`${t('navCart')} (${cartCount})`}
               title={t('navCart')}
-              className="relative inline-flex items-center justify-center w-9 h-9 text-[#1E1711] bg-[#FFFDF8] border border-[#E2D4BA] hover:bg-[#F0E6D2] rounded-full transition-colors shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B33B22]"
+              className="relative inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 text-[#1E1711] bg-[#FFFDF8] border border-[#E2D4BA] hover:bg-[#F0E6D2] rounded-full transition-colors shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B33B22]"
             >
-              <ShoppingBag className="w-[18px] h-[18px]" strokeWidth={1.9} />
+              <ShoppingBag className="w-4 h-4 sm:w-[18px] sm:h-[18px]" strokeWidth={1.9} />
               {cartCount > 0 && (
-                <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#B33B22] text-white text-[10px] font-mono tabular-nums font-bold flex items-center justify-center leading-none shadow-sm ring-2 ring-[#FFFDF8]">
+                <span className="absolute -top-1 -right-1 min-w-[16px] h-[16px] sm:min-w-[18px] sm:h-[18px] px-1 rounded-full bg-[#B33B22] text-white text-[9px] sm:text-[10px] font-mono tabular-nums font-bold flex items-center justify-center leading-none shadow-sm ring-2 ring-[#FFFDF8]">
                   {cartCount > 99 ? '99+' : cartCount}
                 </span>
               )}
@@ -1948,13 +1949,22 @@ export default function App() {
                     setMobileMenuOpen(false);
                     setView(user.role === 'admin' ? 'admin' : 'workspace');
                   }}
-                  className="lacquer-sheen px-3.5 sm:px-4 py-2 text-[11px] sm:text-xs font-semibold leading-normal rounded-full bg-[#B33B22] text-white hover:bg-[#96301B] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B33B22]"
+                  className="lacquer-sheen px-2.5 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-xs font-semibold leading-normal rounded-full bg-[#B33B22] text-white hover:bg-[#96301B] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B33B22]"
                 >
-                  {user.role === 'customer'
-                    ? t('navMyAccount')
-                    : user.role === 'admin'
-                      ? t('navAdminConsole')
-                      : t('navStudio')}
+                  <span className="sm:hidden">
+                    {user.role === 'customer'
+                      ? lang === 'kn' ? 'ಖಾತೆ' : 'Account'
+                      : user.role === 'admin'
+                        ? lang === 'kn' ? 'ಆಡಳಿತ' : 'Admin'
+                        : lang === 'kn' ? 'ಸ್ಟುಡಿಯೋ' : 'Studio'}
+                  </span>
+                  <span className="hidden sm:inline">
+                    {user.role === 'customer'
+                      ? t('navMyAccount')
+                      : user.role === 'admin'
+                        ? t('navAdminConsole')
+                        : t('navStudio')}
+                  </span>
                 </button>
                 <button
                   type="button"
@@ -1982,7 +1992,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={openAuthModal}
-                className="lacquer-sheen px-3.5 sm:px-5 py-2 text-[11px] sm:text-xs font-semibold bg-[#B33B22] text-white rounded-full hover:bg-[#96301B] transition-colors whitespace-nowrap shrink-0 shadow-sm cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B33B22]"
+                className="lacquer-sheen px-3 sm:px-5 py-1.5 sm:py-2 text-[11px] sm:text-xs font-semibold bg-[#B33B22] text-white rounded-full hover:bg-[#96301B] transition-colors whitespace-nowrap shrink-0 shadow-sm cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B33B22]"
               >
                 {t('navSignIn')}
               </button>

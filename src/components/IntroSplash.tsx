@@ -37,14 +37,14 @@ export function IntroSplash({ lang, onFinish }: IntroSplashProps) {
       role="status"
       aria-label={kn ? 'ಗೊಂಬೆಸತ್ಯಕ್ಕೆ ಸ್ವಾಗತ' : 'Welcome to GombeSatya'}
       onClick={dismiss}
-      className={`fixed inset-0 z-[70] flex items-center justify-center hero-sunlit-bg px-6 cursor-pointer transition-all duration-500 ${
+      className={`fixed inset-0 z-[70] flex items-center justify-center overflow-hidden hero-sunlit-bg px-6 cursor-pointer transition-all duration-500 ${
         exiting ? 'opacity-0 -translate-y-4 pointer-events-none' : 'opacity-100 translate-y-0'
       }`}
     >
       {/* Decorative rotating Channapatna lathe rings */}
       <svg
         viewBox="0 0 400 400"
-        className="pointer-events-none absolute w-[520px] h-[520px] opacity-25 lathe-ring-spin"
+        className="pointer-events-none absolute w-[min(520px,130vw)] h-[min(520px,130vw)] opacity-25 lathe-ring-spin"
         aria-hidden="true"
       >
         <circle cx="200" cy="200" r="185" fill="none" stroke="#C27E14" strokeWidth="1.2" strokeDasharray="8 10" />

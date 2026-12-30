@@ -387,9 +387,9 @@ export function ArtisanTutorialPlayer({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top bar with explicit English | ಕನ್ನಡ Video Language Switcher */}
-        <div className="px-4 sm:px-6 py-3 bg-[#FAF4E8] border-b border-[#E2D4BA] flex flex-wrap items-center justify-between gap-2.5 shrink-0">
+        <div className="px-3.5 sm:px-6 py-2.5 sm:py-3 bg-[#FAF4E8] border-b border-[#E2D4BA] flex flex-col sm:flex-row sm:items-center justify-between gap-2 shrink-0">
           <div className="min-w-0">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#B33B22]">
+            <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.12em] text-[#B33B22]">
               {kn ? 'ಮಾರ್ಗದರ್ಶಿ ವಿಡಿಯೋ · ಕನ್ನಡ ಆವೃತ್ತಿ' : 'Interactive Walkthrough · Audio Synced'}
             </p>
             <h2 className="font-display text-base sm:text-xl font-semibold text-[#1E1711] truncate">
@@ -397,7 +397,7 @@ export function ArtisanTutorialPlayer({
             </h2>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center justify-between sm:justify-end gap-2 shrink-0 w-full sm:w-auto">
             <div
               className="inline-flex items-center p-0.5 rounded-full bg-[#F0E6D2] border border-[#E2D4BA] text-[11px] font-semibold"
               role="group"
@@ -468,11 +468,11 @@ export function ArtisanTutorialPlayer({
               }
             }}
             aria-label={playing ? (kn ? 'ನಿಲ್ಲಿಸಿ' : 'Pause walkthrough') : (kn ? 'ಪ್ಲೇ ಮಾಡಿ' : 'Play walkthrough')}
-            className="absolute inset-0 flex items-center justify-center cursor-pointer group z-0"
+            className="absolute inset-0 flex items-center justify-center pb-16 sm:pb-0 cursor-pointer group z-0"
           >
             {!playing && (
-              <span className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#B33B22]/95 text-white flex items-center justify-center shadow-xl transition-transform group-hover:scale-105">
-                {finished ? <RotateCcw className="w-6 h-6 sm:w-7 sm:h-7" /> : <Play className="w-6 h-6 sm:w-7 sm:h-7 ml-1" />}
+              <span className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-[#B33B22]/95 text-white flex items-center justify-center shadow-xl transition-transform group-hover:scale-105">
+                {finished ? <RotateCcw className="w-5 h-5 sm:w-7 sm:h-7" /> : <Play className="w-5 h-5 sm:w-7 sm:h-7 ml-0.5 sm:ml-1" />}
               </span>
             )}
           </button>

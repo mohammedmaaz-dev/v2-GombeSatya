@@ -88,7 +88,7 @@ export function ArtisanStudioBar({
     (activeView === 'workspace' && (workspaceTab === 'workshop' || workspaceTab === 'wishlist'));
 
   const tabClass = (active: boolean) =>
-    `inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer min-h-[40px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#134739] ${
+    `inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg text-[11px] sm:text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer min-h-[38px] sm:min-h-[40px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#134739] ${
       active
         ? 'bg-[#134739] text-[#FFFDF8] shadow-xs'
         : 'text-[#1E1711] hover:bg-[#F0E6D2]'
@@ -99,10 +99,10 @@ export function ArtisanStudioBar({
       aria-label={kn ? 'ಕುಶಲಕರ್ಮಿ ಕಾರ್ಯಾಗಾರ ನ್ಯಾವಿಗೇಷನ್' : 'Artisan Studio Navigation'}
       className="bg-[#FFFDF8] border-b border-[#E2D4BA] no-print relative z-30"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center justify-between gap-2 sm:gap-3">
+      <div className="max-w-7xl mx-auto px-2.5 sm:px-6 py-2 flex items-center justify-between gap-1.5 sm:gap-3">
         {/* All 5 studio tabs grouped tightly on the left; dropdown kept outside overflow-x-auto */}
-        <div className="flex items-center gap-1.5 min-w-0">
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar min-w-0">
+        <div className="flex items-center gap-1 sm:gap-1.5 min-w-0 flex-1">
+          <div className="flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar min-w-0 flex-1 sm:flex-initial">
             <button
               type="button"
               onClick={() => {

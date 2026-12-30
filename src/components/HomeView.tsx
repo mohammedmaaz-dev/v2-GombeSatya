@@ -236,15 +236,15 @@ export function HomeView({
           <circle cx="140" cy="140" r="30" fill="none" stroke="#C27E14" strokeWidth="1.2" opacity="0.5" />
         </svg>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-16 lg:pt-16 lg:pb-22 relative">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-12 sm:pt-12 sm:pb-16 lg:pt-16 lg:pb-22 relative">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
             {/* Left Artisan-First Story */}
-            <div className="lg:col-span-6 space-y-6 animate-fade-up">
+            <div className="lg:col-span-6 space-y-5 sm:space-y-6 animate-fade-up">
               <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#B33B22]">
                 {kn ? 'ಚನ್ನಪಟ್ಟಣ · ಕರ್ನಾಟಕ · ಕುಶಲಕರ್ಮಿಗಳ ವೇದಿಕೆ' : 'Channapatna · Karnataka · Artisan Ecosystem'}
               </p>
 
-              <h1 className="font-display text-[2.5rem] sm:text-6xl lg:text-[4.05rem] text-[#1E1711] leading-[1.06] tracking-tight">
+              <h1 className="font-display text-[2.2rem] sm:text-6xl lg:text-[4.05rem] text-[#1E1711] leading-[1.08] tracking-tight">
                 {kn ? (
                   <>
                     <em className="italic text-[#B33B22] font-semibold">ನ್ಯಾಯಯುತ</em> ಬೆಲೆ,
@@ -264,17 +264,17 @@ export function HomeView({
                 )}
               </h1>
 
-              <p className="text-base sm:text-[1.05rem] text-[#5D5044] leading-relaxed max-w-lg">
+              <p className="text-sm sm:text-[1.05rem] text-[#5D5044] leading-relaxed max-w-lg">
                 {kn
                   ? 'ಚನ್ನಪಟ್ಟಣದ ಮರದ ಗೊಂಬೆ ಕುಶಲಕರ್ಮಿಗಳಿಗಾಗಿ ಸರಳ ವೇದಿಕೆ. ಮರ, ಅರಗು ಮತ್ತು ಶ್ರಮದ ನಿಜವಾದ ಬೆಲೆಯನ್ನು ತಕ್ಷಣ ತಿಳಿದು ಮಧ್ಯವರ್ತಿಗಳಿಲ್ಲದೆ ನೇರವಾಗಿ ಮಾರಾಟ ಮಾಡಿ.'
                   : 'Built first for Channapatna wooden-toy makers. Know your true making cost in rupees, keep more from every direct sale, and share each toy’s story with a QR Passport.'}
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
                 <button
                   type="button"
                   onClick={() => onOpenPortal('artisan')}
-                  className="lacquer-sheen inline-flex items-center gap-2 px-7 py-3.5 text-sm font-semibold bg-[#B33B22] text-white rounded-full hover:bg-[#96301A] shadow-md shadow-[#B33B22]/25 transition-all cursor-pointer active:scale-[0.98] min-h-[48px]"
+                  className="lacquer-sheen inline-flex items-center justify-center gap-2 px-5 sm:px-7 py-3 sm:py-3.5 text-xs sm:text-sm font-semibold bg-[#B33B22] text-white rounded-full hover:bg-[#96301A] shadow-md shadow-[#B33B22]/25 transition-all cursor-pointer active:scale-[0.98] min-h-[44px] sm:min-h-[48px]"
                 >
                   {kn ? 'ಕುಶಲಕರ್ಮಿ ಪೋರ್ಟಲ್ ತೆರೆಯಿರಿ' : 'Open Artisan Portal'}
                   <ArrowRight className="w-4 h-4" />
@@ -282,7 +282,7 @@ export function HomeView({
                 <button
                   type="button"
                   onClick={() => onNavigate('marketplace')}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-[#1E1711] bg-[#FFFDF8] border border-[#D8C7A8] rounded-full hover:bg-[#F0E6D2] transition-colors cursor-pointer min-h-[48px]"
+                  className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 text-xs sm:text-sm font-semibold text-[#1E1711] bg-[#FFFDF8] border border-[#D8C7A8] rounded-full hover:bg-[#F0E6D2] transition-colors cursor-pointer min-h-[44px] sm:min-h-[48px]"
                 >
                   {kn ? 'ಗೊಂಬೆಗಳನ್ನು ನೋಡಿ' : 'Browse Toys'}
                 </button>
