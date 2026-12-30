@@ -1,0 +1,394 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", "Noto Sans Kannada", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Kannada", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-canvas: #faf4e8;
+  --color-surface: #fffdf8;
+  --color-surface-muted: #f0e6d2;
+  --color-ink: #1e1711;
+  --color-ink-muted: #5d5044;
+  --color-hairline: #e2d4ba;
+  --color-forest: #134739;
+  --color-forest-hover: #0d352a;
+  --color-ochre: #c27e14;
+  --color-terracotta: #b33b22;
+  --color-walnut: #4d3121;
+}
+
+:root {
+  color-scheme: light;
+  font-family: var(--font-sans);
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-size: 16px;
+}
+
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+/* Accessibility: Text size scaling */
+:root[data-text-size="large"] {
+  font-size: 18px;
+}
+
+:root[data-text-size="xlarge"] {
+  font-size: 20px;
+}
+
+/* Accessibility: Relaxed reading spacing */
+:root[data-reading="relaxed"] body {
+  letter-spacing: 0.025em;
+  word-spacing: 0.08em;
+  line-height: 1.75;
+}
+
+/* Accessibility: High contrast mode */
+:root[data-contrast="high"] {
+  --color-canvas: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f0f0f0;
+  --color-ink: #000000;
+  --color-ink-muted: #1f1f1f;
+  --color-hairline: #000000;
+  --color-forest: #0a3629;
+  --color-forest-hover: #062119;
+}
+
+:root[data-contrast="high"] * {
+  border-color: #1f1f1f;
+}
+
+:root[data-contrast="high"] :focus-visible {
+  outline: 3px solid #000000 !important;
+  outline-offset: 2px !important;
+}
+
+/* Kannada optical legibility */
+:lang(kn) {
+  font-family: "Noto Sans Kannada", "Plus Jakarta Sans", system-ui, sans-serif;
+  line-height: 1.65;
+}
+
+:lang(kn) .font-display {
+  font-family: "Noto Sans Kannada", "Fraunces", Georgia, serif;
+  line-height: 1.3;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+.font-kannada {
+  font-family: "Noto Sans Kannada", "Plus Jakarta Sans", sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle lacquer-grain backdrop pattern */
+.craft-canvas-bg {
+  background-color: var(--color-canvas);
+  background-image:
+    radial-gradient(rgba(19, 71, 57, 0.04) 1px, transparent 1px),
+    radial-gradient(rgba(181, 118, 18, 0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: 0 0, 16px 16px;
+}
+
+/* Crisp compositor-only motion graphics */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translate3d(28px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes gentlePop {
+  0% {
+    transform: scale(0.95);
+  }
+  60% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade-up-delay-1 {
+  animation: fadeSlideUp 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.07s both;
+}
+
+.animate-fade-up-delay-2 {
+  animation: fadeSlideUp 0.52s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-pop {
+  animation: gentlePop 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: slowSpin 18s linear infinite;
+}
+
+@keyframes slowSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translate3d(-120%, 0, 0) skewX(-18deg);
+  }
+  100% {
+    transform: translate3d(220%, 0, 0) skewX(-18deg);
+  }
+}
+
+@keyframes pulseRing {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes scanBeam {
+  0%, 100% {
+    transform: translateY(0%);
+  }
+  50% {
+    transform: translateY(340%);
+  }
+}
+
+.hero-sunlit-bg {
+  background: linear-gradient(112deg, #f6e7c4 0%, #faf2e0 48%, #fbf8f1 100%);
+}
+
+.catalog-sunlit-bg {
+  background: linear-gradient(180deg, #f5e6c3 0%, #faf3e4 100%);
+}
+
+.lathe-ring-spin {
+  animation: slowSpin 38s linear infinite;
+}
+
+.lathe-ring-reverse {
+  animation: slowSpinReverse 26s linear infinite;
+}
+
+.lathe-pulse {
+  animation: pulseRing 4.5s ease-in-out infinite;
+}
+
+.scan-beam {
+  animation: scanBeam 2.4s ease-in-out infinite;
+}
+
+.lacquer-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.lacquer-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  transform: translate3d(-120%, 0, 0) skewX(-18deg);
+  pointer-events: none;
+}
+
+.lacquer-sheen:hover::after {
+  animation: shimmerSweep 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.arch-frame {
+  border-radius: 9999px 9999px 22px 22px;
+}
+
+.animate-fade-up-delay-3 {
+  animation: fadeSlideUp 0.58s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both;
+}
+
+.card-lift {
+  transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.26s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
+}
+
+.card-lift:hover {
+  transform: translate3d(0, -4px, 0);
+  box-shadow: 0 16px 34px -18px rgba(30, 23, 17, 0.22);
+}
+
+.delay-150 {
+  animation-delay: 0.14s;
+}
+
+/* Skip to content accessibility link */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: #134739;
+  color: #ffffff;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Museum-editorial scroll reveal (compositor-only) */
+.reveal-block {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-block.reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Smooth view transition between pages */
+@keyframes viewEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.view-enter {
+  animation: viewEnter 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Gentle animated Channapatna coordinate pin ring */
+@keyframes heritagePinPulse {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.06);
+  }
+}
+
+.heritage-pin-ring {
+  transform-origin: center;
+  animation: heritagePinPulse 3.8s ease-in-out infinite;
+}
+
+/* Gentle Ken Burns pan/zoom for interactive tutorial video scenes */
+@keyframes tutorialKenBurns {
+  from {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.07) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+.tutorial-kenburns {
+  animation: tutorialKenBurns 9s ease-out both;
+}
+
+/* Reduced motion: both OS preference and manual user toggle */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+:root[data-motion="reduced"] *,
+:root[data-motion="reduced"] *::before,
+:root[data-motion="reduced"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

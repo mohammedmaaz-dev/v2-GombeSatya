@@ -1,0 +1,315 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Authenticated platform user profile with non-escalatable role.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 200 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["customer", "artisan", "admin"] },
+        "language": { "type": "string", "enum": ["en", "kn"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "language", "createdAt", "updatedAt"]
+    },
+    "ArtisanProfile": {
+      "title": "ArtisanProfile",
+      "description": "Public digital identity and storefront overview for a Channapatna artisan.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 120 },
+        "nameKn": { "type": "string", "maxLength": 160 },
+        "workshopName": { "type": "string", "maxLength": 140 },
+        "workshopNameKn": { "type": "string", "maxLength": 180 },
+        "location": { "type": "string", "maxLength": 120 },
+        "specialisation": { "type": "string", "maxLength": 140 },
+        "yearsExperience": { "type": "number" },
+        "bio": { "type": "string", "maxLength": 2000 },
+        "bioKn": { "type": "string", "maxLength": 2400 },
+        "photoUrl": { "type": "string", "maxLength": 500 },
+        "skills": { "type": "array" },
+        "verificationStatus": { "type": "string", "enum": ["not_submitted", "submitted", "under_review", "verified", "rejected", "expired"] },
+        "giClaimNote": { "type": "string", "maxLength": 400 },
+        "isDemoData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "name", "workshopName", "location", "specialisation", "yearsExperience", "bio", "verificationStatus", "isDemoData", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Handcrafted Channapatna product linked to an artisan storefront and inventory.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "artisanId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 160 },
+        "nameKn": { "type": "string", "maxLength": 200 },
+        "category": { "type": "string", "maxLength": 80 },
+        "material": { "type": "string", "maxLength": 120 },
+        "dimensions": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "descriptionKn": { "type": "string", "maxLength": 2400 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "sellingPrice": { "type": "number" },
+        "stock": { "type": "number" },
+        "reservedStock": { "type": "number" },
+        "isPublished": { "type": "boolean" },
+        "passportId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "verificationStatus": { "type": "string", "enum": ["not_submitted", "submitted", "under_review", "verified", "rejected", "expired"] },
+        "isDemoData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "artisanId", "ownerId", "name", "category", "material", "dimensions", "sellingPrice", "stock", "reservedStock", "isPublished", "passportId", "isDemoData", "createdAt", "updatedAt"]
+    },
+    "WorkshopRecord": {
+      "title": "WorkshopRecord",
+      "description": "Private production cost, material, labour, and wastage log for an artisan.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "maxLength": 128 },
+        "batchName": { "type": "string", "maxLength": 140 },
+        "quantity": { "type": "number" },
+        "woodCost": { "type": "number" },
+        "lacquerCost": { "type": "number" },
+        "labourHours": { "type": "number" },
+        "labourRate": { "type": "number" },
+        "finishingCost": { "type": "number" },
+        "packagingCost": { "type": "number" },
+        "transportCost": { "type": "number" },
+        "overheadCost": { "type": "number" },
+        "wastagePct": { "type": "number" },
+        "totalCost": { "type": "number" },
+        "unitCost": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "batchName", "quantity", "woodCost", "lacquerCost", "labourHours", "labourRate", "totalCost", "unitCost", "createdAt", "updatedAt"]
+    },
+    "PricingScenario": {
+      "title": "PricingScenario",
+      "description": "Private saved Fair Pricing and What-If simulation scenario.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 140 },
+        "productId": { "type": "string", "maxLength": 128 },
+        "woodCost": { "type": "number" },
+        "lacquerCost": { "type": "number" },
+        "labourHours": { "type": "number" },
+        "labourRate": { "type": "number" },
+        "finishingCost": { "type": "number" },
+        "packagingCost": { "type": "number" },
+        "transportCost": { "type": "number" },
+        "overheadCost": { "type": "number" },
+        "wastagePct": { "type": "number" },
+        "quantity": { "type": "number" },
+        "desiredMarkupPct": { "type": "number" },
+        "sellingPrice": { "type": "number" },
+        "unitCost": { "type": "number" },
+        "grossMarginPct": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "quantity", "unitCost", "sellingPrice", "grossMarginPct", "createdAt"]
+    },
+    "InventoryMovement": {
+      "title": "InventoryMovement",
+      "description": "Private stock adjustment and reservation history entry.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "maxLength": 128 },
+        "delta": { "type": "number" },
+        "reason": { "type": "string", "maxLength": 80 },
+        "note": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "productId", "delta", "reason", "createdAt"]
+    },
+    "MarketObservation": {
+      "title": "MarketObservation",
+      "description": "Transparent market price observation tagged by provenance.",
+      "type": "object",
+      "properties": {
+        "productName": { "type": "string", "maxLength": 160 },
+        "category": { "type": "string", "maxLength": 80 },
+        "material": { "type": "string", "maxLength": 120 },
+        "dimensions": { "type": "string", "maxLength": 80 },
+        "observedPrice": { "type": "number" },
+        "priceType": { "type": "string", "enum": ["wholesale", "retail"] },
+        "location": { "type": "string", "maxLength": 120 },
+        "observationDate": { "type": "string", "maxLength": 32 },
+        "source": { "type": "string", "maxLength": 200 },
+        "provenance": { "type": "string", "enum": ["verified", "manual", "estimated", "demo"] },
+        "submittedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productName", "category", "material", "observedPrice", "priceType", "location", "observationDate", "source", "provenance", "submittedBy", "createdAt"]
+    },
+    "Certification": {
+      "title": "Certification",
+      "description": "Artisan identity, workshop, or GI-related documentation record.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "artisanId": { "type": "string", "maxLength": 128 },
+        "docType": { "type": "string", "maxLength": 80 },
+        "title": { "type": "string", "maxLength": 160 },
+        "issuer": { "type": "string", "maxLength": 160 },
+        "referenceCode": { "type": "string", "maxLength": 100 },
+        "claimTier": { "type": "string", "enum": ["artisan_claim", "submitted", "platform_verified", "official_authority"] },
+        "status": { "type": "string", "enum": ["not_submitted", "submitted", "under_review", "verified", "rejected", "expired"] },
+        "expiryDate": { "type": "string", "maxLength": 32 },
+        "notes": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "artisanId", "docType", "title", "claimTier", "status", "createdAt", "updatedAt"]
+    },
+    "CraftPassport": {
+      "title": "CraftPassport",
+      "description": "Public QR-verifiable Digital Craft Passport with zero private financial data.",
+      "type": "object",
+      "properties": {
+        "passportId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "maxLength": 128 },
+        "artisanId": { "type": "string", "maxLength": 128 },
+        "productName": { "type": "string", "maxLength": 160 },
+        "artisanName": { "type": "string", "maxLength": 120 },
+        "workshopName": { "type": "string", "maxLength": 140 },
+        "origin": { "type": "string", "maxLength": 120 },
+        "material": { "type": "string", "maxLength": 120 },
+        "dimensions": { "type": "string", "maxLength": 80 },
+        "craftTechnique": { "type": "string", "maxLength": 200 },
+        "verificationTier": { "type": "string", "enum": ["artisan_claim", "submitted", "platform_verified", "official_authority"] },
+        "verificationNote": { "type": "string", "maxLength": 400 },
+        "isDemoData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["passportId", "ownerId", "productId", "artisanId", "productName", "artisanName", "workshopName", "origin", "material", "verificationTier", "isDemoData", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Simulated customer marketplace order.",
+      "type": "object",
+      "properties": {
+        "buyerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "buyerName": { "type": "string", "maxLength": 120 },
+        "shippingCity": { "type": "string", "maxLength": 100 },
+        "shippingAddress": { "type": "string", "maxLength": 300 },
+        "artisanOwnerIds": { "type": "array" },
+        "items": { "type": "array" },
+        "totalAmount": { "type": "number" },
+        "status": { "type": "string", "enum": ["placed", "confirmed", "crafting", "shipped", "delivered", "cancelled"] },
+        "isSimulated": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["buyerId", "buyerName", "shippingCity", "artisanOwnerIds", "items", "totalAmount", "status", "isSimulated", "createdAt", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Customer review on a Channapatna product or artisan storefront.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "maxLength": 128 },
+        "artisanId": { "type": "string", "maxLength": 128 },
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "artisanId", "authorId", "authorName", "rating", "comment", "createdAt"]
+    },
+    "WishlistItem": {
+      "title": "WishlistItem",
+      "description": "Private customer saved product reference.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "productId", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Append-only platform audit record for moderation and verification.",
+      "type": "object",
+      "properties": {
+        "actorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "action": { "type": "string", "maxLength": 100 },
+        "targetType": { "type": "string", "maxLength": 60 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorId", "action", "targetType", "targetId", "summary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Private user account profiles with protected roles."
+    },
+    "/artisans/{artisanId}": {
+      "schema": { "$ref": "#/entities/ArtisanProfile" },
+      "description": "Public Channapatna artisan digital identities."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Multi-artisan marketplace product listings."
+    },
+    "/workshopRecords/{recordId}": {
+      "schema": { "$ref": "#/entities/WorkshopRecord" },
+      "description": "Private artisan workshop cost and production logs."
+    },
+    "/pricingScenarios/{scenarioId}": {
+      "schema": { "$ref": "#/entities/PricingScenario" },
+      "description": "Private saved pricing intelligence and what-if scenarios."
+    },
+    "/inventoryMovements/{movementId}": {
+      "schema": { "$ref": "#/entities/InventoryMovement" },
+      "description": "Private stock movement records."
+    },
+    "/marketObservations/{obsId}": {
+      "schema": { "$ref": "#/entities/MarketObservation" },
+      "description": "Market price observations with explicit provenance tags."
+    },
+    "/certifications/{certId}": {
+      "schema": { "$ref": "#/entities/Certification" },
+      "description": "Private/restricted artisan verification and certification documents."
+    },
+    "/craftPassports/{passportId}": {
+      "schema": { "$ref": "#/entities/CraftPassport" },
+      "description": "Public QR-verifiable Digital Craft Passports."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Simulated marketplace customer orders."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Public customer reviews for products and storefronts."
+    },
+    "/wishlists/{wishlistId}": {
+      "schema": { "$ref": "#/entities/WishlistItem" },
+      "description": "Private customer wishlist entries."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Append-only admin-readable audit logs."
+    }
+  }
+}

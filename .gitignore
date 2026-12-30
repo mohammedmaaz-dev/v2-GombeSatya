@@ -1,0 +1,17 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+firebase-debug.log*
+.env*
+!.env.example
+.data/
+*.zip
+.vscode/
+.idea/
+tmp/
+.aistudio/
+GombeSatya_Project_Report.md
+security_spec.md

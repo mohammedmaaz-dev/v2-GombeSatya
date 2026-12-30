@@ -1,0 +1,10 @@
+{
+  "name": "v3 GombeSatya",
+  "description": "AI-Based Fair Pricing, Market Intelligence, and Digital Heritage Ecosystem for Channapatna Toy Artisans v3.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
